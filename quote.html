@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Quote Generator – EMMANUELS COMPANY LIMITED</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#00cec9;--emerald:#00b894;--coal:#0a1628;--navy:#0f2044;--midnight:#1a3560;--amber:#f39c12;--flame:#e84118;--mist:#f0f4f8;--white:#fff;--ash:#94a3b8;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;background:var(--mist);color:#1e293b;}
+
+/* NAV */
+nav{background:var(--coal);border-bottom:2px solid var(--teal);padding:0 40px;height:66px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.logo-box{width:38px;height:38px;background:linear-gradient(135deg,var(--emerald),var(--teal));border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.logo-txt{font-family:'Anton',sans-serif;font-size:15px;color:#fff;letter-spacing:1px;line-height:1.1;}
+.logo-txt span{color:var(--teal);font-size:9px;display:block;font-family:'Outfit',sans-serif;font-weight:500;letter-spacing:3px;}
+.nav-back{background:rgba(0,206,201,0.12);border:1px solid rgba(0,206,201,0.3);color:var(--teal);padding:9px 18px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px;transition:all .3s;}
+.nav-back:hover{background:var(--teal);color:var(--coal);}
+
+/* HERO STRIP */
+.page-hero{background:linear-gradient(135deg,var(--coal),var(--midnight));padding:40px;text-align:center;border-bottom:1px solid rgba(0,206,201,0.15);}
+.page-hero .ph-label{font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--teal);margin-bottom:8px;}
+.page-hero h1{font-family:'Anton',sans-serif;font-size:clamp(28px,4vw,48px);color:#fff;letter-spacing:1px;}
+.page-hero p{color:var(--ash);font-size:15px;margin-top:8px;}
+
+/* MAIN */
+.container{max-width:960px;margin:0 auto;padding:40px 24px;}
+
+/* QUOTE BUILDER */
+.quote-builder{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;}
+.qb-left,.qb-right{background:#fff;border-radius:16px;padding:28px;border:1px solid #e2e8f0;}
+.section-title{font-family:'Oswald',sans-serif;font-size:20px;color:#1e293b;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--teal);display:flex;align-items:center;gap:10px;}
+
+/* PRODUCT SELECT */
+.prod-select-grid{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding-right:6px;}
+.prod-select-grid::-webkit-scrollbar{width:4px;}
+.prod-select-grid::-webkit-scrollbar-track{background:#f1f5f9;border-radius:4px;}
+.prod-select-grid::-webkit-scrollbar-thumb{background:var(--teal);border-radius:4px;}
+.prow{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;transition:all .3s;background:#fafbfc;}
+.prow:hover{border-color:var(--teal);background:#f0fdfb;}
+.prow-emoji{font-size:22px;width:36px;text-align:center;flex-shrink:0;}
+.prow-info{flex:1;}
+.prow-name{font-weight:600;font-size:13px;color:#1e293b;}
+.prow-price{font-size:12px;color:var(--emerald);font-weight:700;}
+.prow-qty{display:flex;align-items:center;gap:6px;}
+.qty-btn{width:28px;height:28px;border:1px solid #e2e8f0;border-radius:6px;background:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s;font-weight:700;color:#1e293b;}
+.qty-btn:hover{background:var(--teal);border-color:var(--teal);color:#fff;}
+.qty-num{font-weight:700;font-size:14px;min-width:20px;text-align:center;}
+.qty-add-btn{background:linear-gradient(135deg,var(--emerald),var(--teal));color:#fff;border:none;padding:7px 14px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;transition:all .3s;white-space:nowrap;}
+.qty-add-btn:hover{transform:scale(1.05);}
+
+/* QUOTE PREVIEW */
+.quote-preview{background:var(--coal);border-radius:16px;padding:28px;border:1px solid rgba(0,206,201,0.2);}
+.qp-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.08);}
+.qp-logo{font-family:'Anton',sans-serif;font-size:20px;color:#fff;letter-spacing:1px;}
+.qp-logo span{color:var(--teal);}
+.qp-logo small{display:block;font-family:'Outfit',sans-serif;font-size:10px;color:var(--ash);letter-spacing:2px;font-weight:500;margin-top:2px;}
+.qp-date{text-align:right;font-size:12px;color:var(--ash);}
+.qp-date strong{color:var(--teal);display:block;font-size:14px;}
+
+/* CLIENT FIELDS */
+.client-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;}
+.cf{}
+.cf label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ash);display:block;margin-bottom:5px;}
+.cf input{width:100%;padding:9px 12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:#fff;font-family:'Outfit',sans-serif;font-size:13px;transition:border .3s;}
+.cf input:focus{outline:none;border-color:var(--teal);}
+.cf input::placeholder{color:rgba(255,255,255,.3);}
+
+/* ITEMS TABLE */
+.items-table{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:13px;}
+.items-table th{text-align:left;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--ash);padding:6px 8px;border-bottom:1px solid rgba(255,255,255,0.08);}
+.items-table td{padding:8px 8px;color:#fff;border-bottom:1px solid rgba(255,255,255,0.05);}
+.items-table td:last-child{text-align:right;color:var(--teal);font-weight:700;}
+.items-table .empty-row td{text-align:center;color:var(--ash);font-style:italic;padding:20px;}
+
+.quote-total-box{background:rgba(0,184,148,0.1);border:1px solid rgba(0,184,148,0.25);border-radius:10px;padding:14px 16px;margin-bottom:20px;}
+.qt-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;}
+.qt-row span{color:var(--ash);}
+.qt-row strong{color:#fff;}
+.qt-total{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);margin-top:4px;}
+.qt-total span{font-size:13px;font-weight:700;color:var(--ash);text-transform:uppercase;letter-spacing:1px;}
+.qt-total strong{font-family:'Anton',sans-serif;font-size:28px;color:var(--teal);letter-spacing:1px;}
+
+.qp-note{background:rgba(243,156,18,0.08);border:1px solid rgba(243,156,18,0.2);border-radius:8px;padding:12px;font-size:12px;color:#cbd5e1;margin-bottom:20px;line-height:1.6;}
+.qp-note strong{color:var(--amber);}
+
+.btn-print{width:100%;padding:14px;background:linear-gradient(135deg,var(--emerald),var(--teal));border:none;border-radius:10px;color:#fff;font-family:'Outfit',sans-serif;font-weight:800;font-size:15px;cursor:pointer;transition:all .3s;box-shadow:0 4px 16px rgba(0,184,148,.3);}
+.btn-print:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,184,148,.4);}
+.btn-wa{width:100%;padding:13px;background:linear-gradient(135deg,#25D366,#128C7E);border:none;border-radius:10px;color:#fff;font-family:'Outfit',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all .3s;margin-top:10px;}
+.btn-wa:hover{transform:translateY(-2px);}
+.btn-clear{width:100%;padding:10px;background:rgba(232,65,24,0.1);border:1px solid rgba(232,65,24,0.3);border-radius:10px;color:#e84118;font-family:'Outfit',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:all .3s;margin-top:8px;}
+.btn-clear:hover{background:var(--flame);color:#fff;}
+
+/* PRINT STYLES */
+@media print{
+  nav,.qb-left,.btn-print,.btn-wa,.btn-clear,.page-hero{display:none!important;}
+  body{background:#fff;}
+  .container{padding:0;max-width:100%;}
+  .quote-builder{grid-template-columns:1fr;}
+  .quote-preview{background:#fff!important;border:1px solid #ddd!important;color:#000!important;}
+  .qp-logo,.qp-logo small,.section-title{color:#000!important;}
+  .items-table td,.items-table th,.qt-total strong,.cf label,.qt-row strong{color:#000!important;}
+  .qt-total strong{color:#00b894!important;}
+}
+
+@media(max-width:768px){
+  .quote-builder{grid-template-columns:1fr;}
+  .client-fields{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="logo-box">🏗️</div>
+    <div class="logo-txt">EMMANUELS COMPANY LIMITED<span>NAIROBI, KENYA 🇰🇪</span></div>
+  </div>
+  <a href="index.html" class="nav-back">← Back to Website</a>
+</nav>
+
+<div class="page-hero">
+  <div class="ph-label">Free Tool</div>
+  <h1>📋 Quote / Invoice Generator</h1>
+  <p>Select products, fill in client details and print or send via WhatsApp instantly</p>
+</div>
+
+<div class="container">
+  <div class="quote-builder">
+
+    <!-- LEFT: Product Picker -->
+    <div class="qb-left">
+      <div class="section-title">🛒 Select Products</div>
+      <div class="prod-select-grid" id="prod-list">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+
+    <!-- RIGHT: Live Quote -->
+    <div class="qb-right" style="padding:0;background:transparent;border:none;">
+      <!-- Client Info -->
+      <div style="background:#fff;border-radius:16px;padding:22px;border:1px solid #e2e8f0;margin-bottom:16px;">
+        <div class="section-title" style="font-size:17px;">👤 Client Details</div>
+        <div class="client-fields" style="background:transparent;">
+          <div class="cf"><label>Client Name</label><input type="text" id="c-name" placeholder="e.g. John Kamau" style="background:var(--mist);border-color:#e2e8f0;color:#1e293b;"></div>
+          <div class="cf"><label>Phone</label><input type="text" id="c-phone" placeholder="e.g. 0712 345 678" style="background:var(--mist);border-color:#e2e8f0;color:#1e293b;"></div>
+          <div class="cf"><label>Location</label><input type="text" id="c-loc" placeholder="e.g. Nairobi" style="background:var(--mist);border-color:#e2e8f0;color:#1e293b;"></div>
+          <div class="cf"><label>Quote #</label><input type="text" id="c-qnum" placeholder="e.g. ECL-001" style="background:var(--mist);border-color:#e2e8f0;color:#1e293b;"></div>
+        </div>
+      </div>
+      <!-- Quote Preview -->
+      <div class="quote-preview" id="quote-preview">
+        <div class="qp-header">
+          <div class="qp-logo">EMMANUELS <span>COMPANY</span> LIMITED<small>NAIROBI, KENYA 🇰🇪 | 0710 545 977</small></div>
+          <div class="qp-date"><strong id="qdate"></strong>OFFICIAL QUOTATION</div>
+        </div>
+        <table class="items-table">
+          <thead><tr><th>#</th><th>Product</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr></thead>
+          <tbody id="quote-items"><tr class="empty-row"><td colspan="5">No items added yet. Select products on the left.</td></tr></tbody>
+        </table>
+        <div class="quote-total-box">
+          <div class="qt-row"><span>Subtotal</span><strong id="q-sub">KSh 0</strong></div>
+          <div class="qt-row"><span>Delivery (estimate)</span><strong id="q-del">KSh 0</strong></div>
+          <div class="qt-total"><span>TOTAL AMOUNT</span><strong id="q-total">KSh 0</strong></div>
+        </div>
+        <div class="qp-note"><strong>Payment:</strong> M-Pesa 0710 545 977 | Bank Transfer | Cash<br><strong>Valid for:</strong> 7 days from date of issue<br><strong>Delivery:</strong> Same day within Nairobi | 24hrs upcountry</div>
+        <button class="btn-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+        <button class="btn-wa" onclick="sendWhatsApp()">💬 Send via WhatsApp</button>
+        <button class="btn-clear" onclick="clearAll()">🗑️ Clear All</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const products = [
+  {name:'Box Profile Sheet – Gauge 30 (3m)',price:850,emoji:'🏗️',cat:'Iron Sheets'},
+  {name:'Box Profile Sheet – Gauge 28 (3m)',price:1100,emoji:'🏗️',cat:'Iron Sheets'},
+  {name:'Box Profile Sheet – Gauge 26 (3m)',price:1450,emoji:'🏗️',cat:'Iron Sheets'},
+  {name:'Corrugated Sheet – Gauge 30 (3m)',price:720,emoji:'🌊',cat:'Iron Sheets'},
+  {name:'Corrugated Sheet – Gauge 28 (3m)',price:950,emoji:'🌊',cat:'Iron Sheets'},
+  {name:'Coloured Iron Sheet – Gauge 30',price:980,emoji:'🎨',cat:'Iron Sheets'},
+  {name:'Coloured Iron Sheet – Gauge 28',price:1280,emoji:'🎨',cat:'Iron Sheets'},
+  {name:'Roman Tile Steel Sheet (3m)',price:1650,emoji:'🏛️',cat:'Iron Sheets'},
+  {name:'Roofing Nails 3" – Umbrella Head (2kg)',price:180,emoji:'🔨',cat:'Nails'},
+  {name:'Roofing Nails 4" – Bulk Pack (5kg)',price:420,emoji:'🔨',cat:'Nails'},
+  {name:'Round Wire Nails – 2" (5kg)',price:350,emoji:'🪛',cat:'Nails'},
+  {name:'Round Wire Nails – 3" (5kg)',price:400,emoji:'🪛',cat:'Nails'},
+  {name:'Round Wire Nails – 4" (10kg)',price:750,emoji:'🪛',cat:'Nails'},
+  {name:'Masonry / Cut Nails (2kg)',price:280,emoji:'⚡',cat:'Nails'},
+  {name:'Self-Drilling Roofing Screws (100pcs)',price:350,emoji:'🔩',cat:'Screws'},
+  {name:'Self-Drilling Screws – Box of 500pcs',price:1500,emoji:'🔩',cat:'Screws'},
+  {name:'Chipboard / Wood Screws (200pcs)',price:290,emoji:'🔩',cat:'Screws'},
+  {name:'Rawl Bolts / Wall Anchors (20pcs)',price:220,emoji:'⚓',cat:'Screws'},
+  {name:'Ridge Cap – Standard (3m)',price:320,emoji:'🏠',cat:'Accessories'},
+  {name:'Coloured Ridge Cap (3m)',price:450,emoji:'🏠',cat:'Accessories'},
+  {name:'Valley Gutter – Galvanized (3m)',price:550,emoji:'🌧️',cat:'Accessories'},
+  {name:'Eaves Half-Round Gutter (3m)',price:620,emoji:'🌧️',cat:'Accessories'},
+  {name:'Polycarbonate Clear Sheet (3m)',price:1200,emoji:'☀️',cat:'Accessories'},
+  {name:'Bitumen Flashing Tape (10m Roll)',price:680,emoji:'🩹',cat:'Accessories'},
+  {name:'PVC Downpipe – 3m Section',price:390,emoji:'🚿',cat:'Accessories'},
+  {name:'C-Purlin – Galvanized 2.5m',price:650,emoji:'⚙️',cat:'Steel'},
+  {name:'Z-Purlin – Galvanized 3m',price:920,emoji:'⚙️',cat:'Steel'},
+  {name:'Angle Iron / Angle Bar (3m)',price:780,emoji:'📐',cat:'Steel'},
+  {name:'Galvanized Binding Wire (2kg Roll)',price:240,emoji:'🔗',cat:'Steel'},
+  {name:'Deformed Rebar – Y12 (12m Bar)',price:1350,emoji:'🏗️',cat:'Steel'},
+  {name:'Square Hollow Section SHS 40x40 (6m)',price:2100,emoji:'⬛',cat:'Steel'},
+  {name:'Roof Paint – Anti-Rust (5L)',price:1800,emoji:'🎨',cat:'Paint'},
+  {name:'Silicone Roof Sealant (280ml)',price:320,emoji:'💊',cat:'Paint'},
+  {name:'Bitumen Paint – Black (5L)',price:950,emoji:'🪣',cat:'Paint'},
+  {name:'Red Oxide Metal Primer (4L)',price:1100,emoji:'🟠',cat:'Paint'},
+  {name:'Claw Hammer – 500g',price:480,emoji:'🔧',cat:'Tools'},
+  {name:'Cordless Drill/Driver – 12V',price:3200,emoji:'🔋',cat:'Tools'},
+  {name:'Angle Grinder – 4.5" 850W',price:2800,emoji:'⚡',cat:'Tools'},
+  {name:'Steel Measuring Tape – 10m',price:380,emoji:'📏',cat:'Tools'},
+  {name:'Heavy-Duty Work Gloves (Pair)',price:220,emoji:'🧤',cat:'Tools'},
+];
+
+let cart = {};
+
+function renderProducts() {
+  const container = document.getElementById('prod-list');
+  container.innerHTML = products.map((p,i) => `
+    <div class="prow">
+      <div class="prow-emoji">${p.emoji}</div>
+      <div class="prow-info">
+        <div class="prow-name">${p.name}</div>
+        <div class="prow-price">KSh ${p.price.toLocaleString()} <span style="color:#94a3b8;font-weight:400;font-size:11px">/ ${p.cat}</span></div>
+      </div>
+      <div class="prow-qty">
+        <button class="qty-btn" onclick="changeQty(${i},-1)">−</button>
+        <span class="qty-num" id="qty-${i}">${cart[i]||0}</span>
+        <button class="qty-btn" onclick="changeQty(${i},1)">+</button>
+        <button class="qty-add-btn" onclick="changeQty(${i},1)">Add</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function changeQty(i, delta) {
+  cart[i] = Math.max(0, (cart[i]||0) + delta);
+  document.getElementById('qty-'+i).textContent = cart[i];
+  updateQuote();
+}
+
+function updateQuote() {
+  const items = Object.entries(cart).filter(([i,q])=>q>0);
+  const tbody = document.getElementById('quote-items');
+  if(items.length===0) {
+    tbody.innerHTML='<tr class="empty-row"><td colspan="5">No items added yet.</td></tr>';
+    document.getElementById('q-sub').textContent='KSh 0';
+    document.getElementById('q-del').textContent='KSh 0';
+    document.getElementById('q-total').textContent='KSh 0';
+    return;
+  }
+  let sub=0;
+  tbody.innerHTML = items.map(([i,q],n) => {
+    const p=products[i]; const t=p.price*q; sub+=t;
+    return `<tr><td style="color:#94a3b8">${n+1}</td><td>${p.emoji} ${p.name}</td><td style="color:#94a3b8">${q}</td><td>KSh ${p.price.toLocaleString()}</td><td>KSh ${t.toLocaleString()}</td></tr>`;
+  }).join('');
+  const del = sub > 5000 ? 500 : 300;
+  document.getElementById('q-sub').textContent='KSh '+sub.toLocaleString();
+  document.getElementById('q-del').textContent='KSh '+del.toLocaleString();
+  document.getElementById('q-total').textContent='KSh '+(sub+del).toLocaleString();
+}
+
+function clearAll() {
+  cart={};
+  renderProducts();
+  updateQuote();
+  ['c-name','c-phone','c-loc','c-qnum'].forEach(id=>document.getElementById(id).value='');
+}
+
+function sendWhatsApp() {
+  const items=Object.entries(cart).filter(([i,q])=>q>0);
+  if(items.length===0){alert('Please add items first!');return;}
+  const name=document.getElementById('c-name').value||'Customer';
+  const phone=document.getElementById('c-phone').value||'N/A';
+  const loc=document.getElementById('c-loc').value||'N/A';
+  let sub=0;
+  const lines=items.map(([i,q])=>{const p=products[i];const t=p.price*q;sub+=t;return `• ${q}x ${p.name} @ KSh ${p.price.toLocaleString()} = KSh ${t.toLocaleString()}`;} ).join('%0A');
+  const del=sub>5000?500:300;
+  const msg=`QUOTATION – EMMANUELS COMPANY LIMITED%0A%0AClient: ${name}%0APhone: ${phone}%0ALocation: ${loc}%0ADate: ${new Date().toLocaleDateString()}%0A%0AITEMS:%0A${lines}%0A%0ASubtotal: KSh ${sub.toLocaleString()}%0ADelivery: KSh ${del.toLocaleString()}%0ATOTAL: KSh ${(sub+del).toLocaleString()}%0A%0APayment: M-Pesa 0710 545 977%0AValid 7 days.`;
+  window.open('https://wa.me/254710545977?text='+msg,'_blank');
+}
+
+// Set date
+document.getElementById('qdate').textContent = new Date().toLocaleDateString('en-KE',{weekday:'short',year:'numeric',month:'short',day:'numeric'});
+renderProducts();
+</script>
+</body>
+</html>

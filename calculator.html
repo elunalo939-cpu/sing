@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Roofing Calculator – EMMANUELS COMPANY LIMITED</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#00cec9;--emerald:#00b894;--coal:#0a1628;--navy:#0f2044;--midnight:#1a3560;--amber:#f39c12;--flame:#e84118;--mist:#f0f4f8;--white:#fff;--ash:#94a3b8;--green:#10b981;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;background:var(--mist);color:#1e293b;}
+nav{background:var(--coal);border-bottom:2px solid var(--teal);padding:0 40px;height:66px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.logo-box{width:38px;height:38px;background:linear-gradient(135deg,var(--emerald),var(--teal));border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.logo-txt{font-family:'Anton',sans-serif;font-size:15px;color:#fff;letter-spacing:1px;line-height:1.1;}
+.logo-txt span{color:var(--teal);font-size:9px;display:block;font-family:'Outfit',sans-serif;font-weight:500;letter-spacing:3px;}
+.nav-back{background:rgba(0,206,201,0.12);border:1px solid rgba(0,206,201,0.3);color:var(--teal);padding:9px 18px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px;transition:all .3s;}
+.nav-back:hover{background:var(--teal);color:var(--coal);}
+.page-hero{background:linear-gradient(135deg,var(--coal),var(--midnight));padding:40px;text-align:center;border-bottom:1px solid rgba(0,206,201,0.15);}
+.ph-label{font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--teal);margin-bottom:8px;}
+.page-hero h1{font-family:'Anton',sans-serif;font-size:clamp(28px,4vw,48px);color:#fff;letter-spacing:1px;}
+.page-hero p{color:var(--ash);font-size:15px;margin-top:8px;}
+.container{max-width:900px;margin:0 auto;padding:40px 24px;}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.card{background:#fff;border-radius:16px;padding:28px;border:1px solid #e2e8f0;}
+.card-dark{background:var(--coal);border:1px solid rgba(0,206,201,0.2);}
+.sec-title{font-family:'Oswald',sans-serif;font-size:20px;color:#1e293b;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--teal);display:flex;align-items:center;gap:10px;}
+.sec-title-light{color:#fff;}
+.fg{margin-bottom:16px;}
+.fg label{display:block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#64748b;margin-bottom:7px;}
+.fg input,.fg select{width:100%;padding:12px 14px;border:2px solid #e2e8f0;border-radius:10px;font-family:'Outfit',sans-serif;font-size:15px;background:var(--mist);color:#1e293b;transition:border .3s;}
+.fg input:focus,.fg select:focus{outline:none;border-color:var(--teal);}
+.btn-calc{width:100%;padding:15px;background:linear-gradient(135deg,var(--emerald),var(--teal));border:none;border-radius:10px;color:#fff;font-family:'Outfit',sans-serif;font-weight:800;font-size:16px;cursor:pointer;transition:all .3s;box-shadow:0 4px 16px rgba(0,184,148,.3);margin-top:8px;}
+.btn-calc:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,184,148,.4);}
+.roof-types{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+.roof-type{border:2px solid #e2e8f0;border-radius:10px;padding:14px 12px;cursor:pointer;text-align:center;transition:all .3s;background:#fafbfc;}
+.roof-type:hover,.roof-type.active{border-color:var(--teal);background:#f0fdfb;}
+.roof-type .rt-icon{font-size:28px;margin-bottom:6px;}
+.roof-type .rt-name{font-weight:700;font-size:13px;color:#1e293b;}
+.roof-type .rt-desc{font-size:11px;color:#64748b;margin-top:2px;}
+
+/* RESULTS */
+.result-section{display:none;}
+.result-section.show{display:block;}
+.result-hero{text-align:center;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:20px;}
+.result-hero-label{font-size:11px;color:var(--ash);letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;}
+.result-hero-num{font-family:'Anton',sans-serif;font-size:54px;color:var(--teal);letter-spacing:1px;line-height:1;}
+.result-hero-sub{font-size:13px;color:var(--ash);margin-top:4px;}
+.result-items{display:flex;flex-direction:column;gap:12px;margin-bottom:20px;}
+.ri{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.07);border-radius:10px;}
+.ri-left{display:flex;align-items:center;gap:10px;}
+.ri-emoji{font-size:22px;}
+.ri-name{font-weight:600;color:#fff;font-size:14px;}
+.ri-qty{color:var(--ash);font-size:12px;}
+.ri-price{font-family:'Anton',sans-serif;font-size:18px;color:var(--teal);}
+.result-total{background:rgba(0,184,148,.1);border:1px solid rgba(0,184,148,.25);border-radius:12px;padding:16px 20px;margin-bottom:16px;}
+.rt-row{display:flex;justify-content:space-between;font-size:13px;color:var(--ash);margin-bottom:6px;}
+.rt-row strong{color:#fff;}
+.rt-grand{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);margin-top:6px;}
+.rt-grand span{font-size:13px;font-weight:700;color:var(--ash);text-transform:uppercase;letter-spacing:1px;}
+.rt-grand strong{font-family:'Anton',sans-serif;font-size:30px;color:var(--teal);}
+.btn-wa2{width:100%;padding:13px;background:linear-gradient(135deg,#25D366,#128C7E);border:none;border-radius:10px;color:#fff;font-family:'Outfit',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all .3s;}
+.btn-wa2:hover{transform:translateY(-2px);}
+.tip-box{background:rgba(243,156,18,0.08);border:1px solid rgba(243,156,18,0.2);border-radius:10px;padding:14px 16px;margin-top:16px;}
+.tip-title{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:8px;}
+.tip-text{color:#cbd5e1;font-size:13px;line-height:1.6;}
+@media(max-width:768px){.calc-grid{grid-template-columns:1fr;}.roof-types{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">
+    <div class="logo-box">🏗️</div>
+    <div class="logo-txt">EMMANUELS COMPANY LIMITED<span>NAIROBI, KENYA 🇰🇪</span></div>
+  </div>
+  <a href="index.html" class="nav-back">← Back to Website</a>
+</nav>
+<div class="page-hero">
+  <div class="ph-label">Free Tool</div>
+  <h1>📐 Roofing Materials Calculator</h1>
+  <p>Enter your roof size and get an instant estimate of materials and cost</p>
+</div>
+<div class="container">
+  <div class="calc-grid">
+    <!-- LEFT: Inputs -->
+    <div class="card">
+      <div class="sec-title">📏 Roof Details</div>
+      <div class="fg">
+        <label>Roof Type</label>
+        <div class="roof-types" id="roof-types">
+          <div class="roof-type active" data-type="simple" onclick="selectRoof(this,'simple')"><div class="rt-icon">🏠</div><div class="rt-name">Simple Gable</div><div class="rt-desc">Two slopes</div></div>
+          <div class="roof-type" data-type="hip" onclick="selectRoof(this,'hip')"><div class="rt-icon">🏛️</div><div class="rt-name">Hip Roof</div><div class="rt-desc">Four slopes</div></div>
+          <div class="roof-type" data-type="flat" onclick="selectRoof(this,'flat')"><div class="rt-icon">🏢</div><div class="rt-name">Flat / Shed</div><div class="rt-desc">Single slope</div></div>
+          <div class="roof-type" data-type="L" onclick="selectRoof(this,'L')"><div class="rt-icon">🏗️</div><div class="rt-name">L-Shape</div><div class="rt-desc">Complex shape</div></div>
+        </div>
+      </div>
+      <div class="fg"><label>Building Length (metres)</label><input type="number" id="r-length" placeholder="e.g. 10" min="1"></div>
+      <div class="fg"><label>Building Width (metres)</label><input type="number" id="r-width" placeholder="e.g. 8" min="1"></div>
+      <div class="fg"><label>Roof Pitch / Slope</label>
+        <select id="r-pitch">
+          <option value="1.12">Low pitch (15°) – factor 1.12</option>
+          <option value="1.20" selected>Medium pitch (25°) – factor 1.20</option>
+          <option value="1.31">Standard pitch (35°) – factor 1.31</option>
+          <option value="1.46">Steep pitch (45°) – factor 1.46</option>
+        </select>
+      </div>
+      <div class="fg"><label>Sheet Type</label>
+        <select id="r-sheet">
+          <option value="720">Corrugated Gauge 30 – KSh 720/sheet</option>
+          <option value="850" selected>Box Profile Gauge 30 – KSh 850/sheet</option>
+          <option value="950">Corrugated Gauge 28 – KSh 950/sheet</option>
+          <option value="1100">Box Profile Gauge 28 – KSh 1,100/sheet</option>
+          <option value="980">Coloured Sheet Gauge 30 – KSh 980/sheet</option>
+          <option value="1280">Coloured Sheet Gauge 28 – KSh 1,280/sheet</option>
+          <option value="1650">Roman Tile Sheet – KSh 1,650/sheet</option>
+        </select>
+      </div>
+      <div class="fg"><label>Sheet Length</label>
+        <select id="r-sheetlen">
+          <option value="2">2 metres</option>
+          <option value="2.5">2.5 metres</option>
+          <option value="3" selected>3 metres</option>
+          <option value="3.6">3.6 metres</option>
+        </select>
+      </div>
+      <button class="btn-calc" onclick="calculate()">⚡ Calculate Materials & Cost</button>
+    </div>
+
+    <!-- RIGHT: Results -->
+    <div class="card card-dark">
+      <div class="sec-title sec-title-light">📊 Estimated Materials</div>
+      <div id="result-placeholder" style="text-align:center;padding:60px 20px;color:var(--ash);">
+        <div style="font-size:64px;margin-bottom:16px;">📐</div>
+        <p style="font-size:15px;">Fill in your roof details on the left and click <strong style="color:var(--teal)">Calculate</strong></p>
+      </div>
+      <div class="result-section" id="results">
+        <div class="result-hero">
+          <div class="result-hero-label">Estimated Iron Sheets Needed</div>
+          <div class="result-hero-num" id="r-sheets">0</div>
+          <div class="result-hero-sub" id="r-sheets-sub">sheets</div>
+        </div>
+        <div class="result-items" id="r-items"></div>
+        <div class="result-total">
+          <div class="rt-row"><span>Iron Sheets</span><strong id="rt-sheets-cost">KSh 0</strong></div>
+          <div class="rt-row"><span>Roofing Nails / Screws</span><strong id="rt-nails-cost">KSh 0</strong></div>
+          <div class="rt-row"><span>Ridge Caps</span><strong id="rt-ridge-cost">KSh 0</strong></div>
+          <div class="rt-row"><span>Purlin (estimated)</span><strong id="rt-purlin-cost">KSh 0</strong></div>
+          <div class="rt-grand"><span>TOTAL ESTIMATE</span><strong id="rt-total">KSh 0</strong></div>
+        </div>
+        <button class="btn-wa2" onclick="orderCalc()">💬 Order These Materials on WhatsApp</button>
+        <div class="tip-box">
+          <div class="tip-title">💡 Pro Tip</div>
+          <div class="tip-text" id="r-tip">We recommend adding 10% extra sheets for wastage and cutting. Prices include VAT. Delivery charges apply.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+let roofType='simple';
+let calcData={};
+function selectRoof(el,type){
+  document.querySelectorAll('.roof-type').forEach(r=>r.classList.remove('active'));
+  el.classList.add('active');roofType=type;
+}
+function calculate(){
+  const L=parseFloat(document.getElementById('r-length').value)||0;
+  const W=parseFloat(document.getElementById('r-width').value)||0;
+  const pitch=parseFloat(document.getElementById('r-pitch').value);
+  const sheetPrice=parseInt(document.getElementById('r-sheet').value);
+  const sheetLen=parseFloat(document.getElementById('r-sheetlen').value);
+  if(!L||!W){alert('Please enter building length and width!');return;}
+  let factor=1;
+  if(roofType==='hip')factor=1.15;
+  else if(roofType==='L')factor=1.25;
+  else if(roofType==='flat')factor=0.55;
+  const roofArea=L*W*pitch*factor;
+  const sheetWidth=0.85;
+  const sheetsRaw=roofArea/(sheetLen*sheetWidth);
+  const sheets=Math.ceil(sheetsRaw*1.1);
+  const ridgeCaps=Math.ceil(L/3)+2;
+  const nailPacks=Math.ceil(sheets/3);
+  const screwBoxes=Math.ceil(sheets/10);
+  const purlins=Math.ceil((L*W*0.6)/2.5);
+  const sheetsCost=sheets*sheetPrice;
+  const nailsCost=nailPacks*180;
+  const ridgeCost=ridgeCaps*320;
+  const purlinCost=purlins*650;
+  const total=sheetsCost+nailsCost+ridgeCost+purlinCost;
+  calcData={sheets,sheetPrice,ridgeCaps,nailPacks,screwBoxes,purlins,total,roofArea:roofArea.toFixed(1)};
+  document.getElementById('result-placeholder').style.display='none';
+  document.getElementById('results').classList.add('show');
+  document.getElementById('r-sheets').textContent=sheets;
+  document.getElementById('r-sheets-sub').textContent=`sheets (roof area ~${roofArea.toFixed(1)}m²)`;
+  document.getElementById('r-items').innerHTML=`
+    <div class="ri"><div class="ri-left"><span class="ri-emoji">🏗️</span><div><div class="ri-name">Iron Sheets (${sheetLen}m)</div><div class="ri-qty">${sheets} sheets needed</div></div></div><div class="ri-price">KSh ${sheetsCost.toLocaleString()}</div></div>
+    <div class="ri"><div class="ri-left"><span class="ri-emoji">🔨</span><div><div class="ri-name">Roofing Nails 3"</div><div class="ri-qty">${nailPacks} × 2kg packs</div></div></div><div class="ri-price">KSh ${nailsCost.toLocaleString()}</div></div>
+    <div class="ri"><div class="ri-left"><span class="ri-emoji">🏠</span><div><div class="ri-name">Ridge Caps (3m)</div><div class="ri-qty">${ridgeCaps} pieces</div></div></div><div class="ri-price">KSh ${ridgeCost.toLocaleString()}</div></div>
+    <div class="ri"><div class="ri-left"><span class="ri-emoji">⚙️</span><div><div class="ri-name">C-Purlin (2.5m)</div><div class="ri-qty">${purlins} pieces</div></div></div><div class="ri-price">KSh ${purlinCost.toLocaleString()}</div></div>
+  `;
+  document.getElementById('rt-sheets-cost').textContent='KSh '+sheetsCost.toLocaleString();
+  document.getElementById('rt-nails-cost').textContent='KSh '+nailsCost.toLocaleString();
+  document.getElementById('rt-ridge-cost').textContent='KSh '+ridgeCost.toLocaleString();
+  document.getElementById('rt-purlin-cost').textContent='KSh '+purlinCost.toLocaleString();
+  document.getElementById('rt-total').textContent='KSh '+total.toLocaleString();
+}
+function orderCalc(){
+  if(!calcData.sheets){alert('Calculate first!');return;}
+  const msg=`Hello EMMANUELS COMPANY LIMITED,%0A%0AI used your Roofing Calculator and need:%0A%0A• ${calcData.sheets} Iron Sheets @ KSh ${calcData.sheetPrice.toLocaleString()}%0A• ${calcData.ridgeCaps} Ridge Caps%0A• ${calcData.nailPacks} Nail Packs (2kg)%0A• ${calcData.purlins} C-Purlins%0A%0ARoof Area: ~${calcData.roofArea}m²%0AEstimated Total: KSh ${calcData.total.toLocaleString()}%0A%0APlease confirm availability and delivery. Thank you!`;
+  window.open('https://wa.me/254710545977?text='+msg,'_blank');
+}
+</script>
+</body>
+</html>

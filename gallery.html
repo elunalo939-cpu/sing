@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Gallery & Testimonials – EMMANUELS COMPANY LIMITED</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#00cec9;--emerald:#00b894;--coal:#0a1628;--navy:#0f2044;--midnight:#1a3560;--amber:#f39c12;--flame:#e84118;--mist:#f0f4f8;--white:#fff;--ash:#94a3b8;--green:#10b981;--violet:#7c3aed;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;background:var(--mist);color:#1e293b;overflow-x:hidden;}
+nav{background:var(--coal);border-bottom:2px solid var(--teal);padding:0 40px;height:66px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.logo-box{width:38px;height:38px;background:linear-gradient(135deg,var(--emerald),var(--teal));border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.logo-txt{font-family:'Anton',sans-serif;font-size:15px;color:#fff;letter-spacing:1px;line-height:1.1;}
+.logo-txt span{color:var(--teal);font-size:9px;display:block;font-family:'Outfit',sans-serif;font-weight:500;letter-spacing:3px;}
+.nav-back{background:rgba(0,206,201,0.12);border:1px solid rgba(0,206,201,0.3);color:var(--teal);padding:9px 18px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px;transition:all .3s;}
+.nav-back:hover{background:var(--teal);color:var(--coal);}
+
+/* HERO */
+.page-hero{background:linear-gradient(135deg,var(--coal),var(--midnight));padding:60px 40px;text-align:center;position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(0,206,201,0.12) 0%,transparent 60%);}
+.ph-label{font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;}
+.page-hero h1{font-family:'Anton',sans-serif;font-size:clamp(32px,5vw,60px);color:#fff;letter-spacing:1px;position:relative;}
+.page-hero p{color:var(--ash);font-size:16px;margin-top:10px;position:relative;max-width:500px;margin-left:auto;margin-right:auto;}
+
+/* STATS STRIP */
+.stats-strip{background:linear-gradient(90deg,var(--emerald),var(--teal));padding:24px 40px;display:flex;justify-content:center;gap:60px;flex-wrap:wrap;}
+.stat{text-align:center;}
+.stat-n{font-family:'Anton',sans-serif;font-size:36px;color:#fff;letter-spacing:1px;}
+.stat-l{font-size:12px;color:rgba(255,255,255,0.8);letter-spacing:2px;text-transform:uppercase;}
+
+/* CONTAINER */
+.container{max-width:1100px;margin:0 auto;padding:60px 24px;}
+.sec-label{font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--emerald);margin-bottom:8px;}
+.sec-title{font-family:'Anton',sans-serif;font-size:clamp(28px,3.5vw,44px);color:#1e293b;letter-spacing:1px;margin-bottom:8px;}
+.sec-sub{color:#64748b;font-size:15px;margin-bottom:40px;}
+
+/* PROJECT GALLERY */
+.gallery-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px;}
+.gf-btn{padding:9px 20px;border:2px solid #e2e8f0;border-radius:30px;font-weight:600;font-size:13px;cursor:pointer;background:transparent;color:#64748b;font-family:'Outfit',sans-serif;transition:all .3s;}
+.gf-btn:hover,.gf-btn.active{background:linear-gradient(135deg,var(--emerald),var(--teal));border-color:transparent;color:#fff;}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-bottom:60px;}
+.g-card{border-radius:16px;overflow:hidden;background:#fff;border:1px solid #e2e8f0;transition:all .35s;cursor:pointer;}
+.g-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.1);border-color:var(--teal);}
+.g-img{height:220px;display:flex;align-items:center;justify-content:center;font-size:80px;position:relative;overflow:hidden;}
+.g-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,rgba(0,0,0,.4));}
+.g-overlay{position:absolute;bottom:0;left:0;right:0;padding:16px;z-index:2;transform:translateY(100%);transition:transform .35s;}
+.g-card:hover .g-overlay{transform:translateY(0);}
+.g-body{padding:18px;}
+.g-tag{display:inline-block;background:rgba(0,184,148,0.1);color:var(--emerald);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border-radius:20px;margin-bottom:8px;}
+.g-title{font-family:'Oswald',sans-serif;font-size:18px;font-weight:600;color:#1e293b;margin-bottom:4px;}
+.g-loc{color:#64748b;font-size:13px;display:flex;align-items:center;gap:5px;}
+.g-products{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.g-product-tag{background:var(--mist);color:#475569;font-size:11px;font-weight:600;padding:3px 10px;border-radius:6px;}
+
+/* TESTIMONIALS */
+.testimonials-section{background:var(--coal);border-radius:24px;padding:50px 40px;margin-bottom:60px;}
+.test-header{text-align:center;margin-bottom:40px;}
+.test-header .sec-label{color:var(--teal);}
+.test-header .sec-title{color:#fff;}
+.test-header .sec-sub{color:var(--ash);}
+.stars{color:var(--amber);font-size:18px;letter-spacing:2px;margin-bottom:10px;}
+.test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.test-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:26px;transition:all .35s;position:relative;}
+.test-card:hover{border-color:rgba(0,206,201,0.3);transform:translateY(-4px);background:rgba(0,206,201,0.04);}
+.test-card::before{content:'"';font-family:'Anton',sans-serif;font-size:80px;color:rgba(0,206,201,0.1);position:absolute;top:-10px;left:16px;line-height:1;}
+.test-text{color:#cbd5e1;font-size:14px;line-height:1.7;margin-bottom:18px;position:relative;z-index:1;}
+.test-author{display:flex;align-items:center;gap:12px;}
+.test-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;font-weight:700;color:#fff;font-family:'Anton',sans-serif;}
+.test-name{font-weight:700;color:#fff;font-size:14px;}
+.test-info{color:var(--ash);font-size:12px;}
+
+/* WRITE REVIEW */
+.review-section{background:#fff;border-radius:20px;padding:40px;border:1px solid #e2e8f0;margin-bottom:60px;}
+.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start;}
+.review-info h3{font-family:'Anton',sans-serif;font-size:28px;color:#1e293b;letter-spacing:1px;margin-bottom:12px;}
+.review-info p{color:#64748b;font-size:15px;line-height:1.7;margin-bottom:16px;}
+.review-benefits{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.review-benefits li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#1e293b;}
+.review-benefits li::before{content:'✔';color:var(--emerald);font-weight:800;}
+.fg{margin-bottom:14px;}
+.fg label{display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#64748b;margin-bottom:6px;}
+.fg input,.fg select,.fg textarea{width:100%;padding:12px 14px;border:2px solid #e2e8f0;border-radius:10px;font-family:'Outfit',sans-serif;font-size:14px;background:var(--mist);color:#1e293b;transition:border .3s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--teal);}
+.fg textarea{resize:vertical;min-height:90px;}
+.star-rating{display:flex;gap:6px;margin-bottom:14px;}
+.star-btn{font-size:28px;cursor:pointer;color:#e2e8f0;transition:color .2s;}
+.star-btn.active,.star-btn:hover{color:var(--amber);}
+.btn-review{width:100%;padding:14px;background:linear-gradient(135deg,var(--emerald),var(--teal));border:none;border-radius:10px;color:#fff;font-family:'Outfit',sans-serif;font-weight:800;font-size:15px;cursor:pointer;transition:all .3s;}
+.btn-review:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,184,148,.3);}
+
+/* CTA */
+.cta-section{background:linear-gradient(135deg,var(--midnight),var(--navy));border-radius:20px;padding:50px 40px;text-align:center;}
+.cta-section h2{font-family:'Anton',sans-serif;font-size:clamp(28px,4vw,44px);color:#fff;letter-spacing:1px;margin-bottom:12px;}
+.cta-section p{color:var(--ash);font-size:16px;max-width:500px;margin:0 auto 30px;}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn-teal{background:linear-gradient(135deg,var(--emerald),var(--teal));color:#fff;padding:16px 36px;border:none;border-radius:10px;font-family:'Outfit',sans-serif;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .3s;box-shadow:0 4px 16px rgba(0,184,148,.3);}
+.btn-teal:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,184,148,.4);}
+.btn-ghost{background:transparent;color:#fff;padding:16px 36px;border:2px solid rgba(255,255,255,.2);border-radius:10px;font-family:'Outfit',sans-serif;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .3s;}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* LIGHTBOX */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;}
+.lightbox.open{opacity:1;pointer-events:all;}
+.lb-content{background:var(--navy);border-radius:16px;padding:24px;max-width:500px;width:90%;text-align:center;border:1px solid rgba(0,206,201,.2);}
+.lb-emoji{font-size:80px;margin-bottom:16px;}
+.lb-title{font-family:'Anton',sans-serif;font-size:24px;color:#fff;margin-bottom:8px;}
+.lb-desc{color:var(--ash);font-size:14px;line-height:1.6;margin-bottom:20px;}
+.lb-close{background:rgba(232,65,24,.1);border:1px solid rgba(232,65,24,.3);color:#e84118;padding:10px 24px;border-radius:8px;font-family:'Outfit',sans-serif;font-weight:700;cursor:pointer;transition:all .3s;}
+.lb-close:hover{background:var(--flame);color:#fff;}
+
+/* TOAST */
+.toast-wrap{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:10px;}
+.toast{background:var(--navy);color:#fff;padding:13px 20px;border-radius:10px;font-size:14px;font-weight:600;border-left:4px solid var(--teal);transform:translateX(130%);transition:transform .4s;box-shadow:0 8px 28px rgba(0,0,0,.3);}
+.toast.show{transform:translateX(0);}
+
+@media(max-width:768px){.review-grid{grid-template-columns:1fr;}.stats-strip{gap:30px;}.cta-btns{flex-direction:column;align-items:center;}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">
+    <div class="logo-box">🏗️</div>
+    <div class="logo-txt">EMMANUELS COMPANY LIMITED<span>NAIROBI, KENYA 🇰🇪</span></div>
+  </div>
+  <a href="index.html" class="nav-back">← Back to Website</a>
+</nav>
+
+<div class="page-hero">
+  <div class="ph-label">Our Work</div>
+  <h1>🏗️ Projects & Testimonials</h1>
+  <p>See what we've built and what our clients say about EMMANUELS COMPANY LIMITED</p>
+</div>
+
+<div class="stats-strip">
+  <div class="stat"><div class="stat-n">800+</div><div class="stat-l">Happy Clients</div></div>
+  <div class="stat"><div class="stat-n">4.9★</div><div class="stat-l">Average Rating</div></div>
+  <div class="stat"><div class="stat-n">47</div><div class="stat-l">Counties Served</div></div>
+  <div class="stat"><div class="stat-n">5yr</div><div class="stat-l">Experience</div></div>
+</div>
+
+<div class="container">
+
+  <!-- PROJECTS -->
+  <div class="reveal">
+    <div class="sec-label">Our Projects</div>
+    <h2 class="sec-title">Completed Projects Gallery</h2>
+    <p class="sec-sub">A selection of roofing and construction projects completed using our materials across Kenya</p>
+  </div>
+  <div class="gallery-filters reveal">
+    <button class="gf-btn active" data-filter="all" onclick="filterGallery(this,'all')">All Projects</button>
+    <button class="gf-btn" data-filter="residential" onclick="filterGallery(this,'residential')">🏠 Residential</button>
+    <button class="gf-btn" data-filter="commercial" onclick="filterGallery(this,'commercial')">🏢 Commercial</button>
+    <button class="gf-btn" data-filter="industrial" onclick="filterGallery(this,'industrial')">🏭 Industrial</button>
+    <button class="gf-btn" data-filter="upcountry" onclick="filterGallery(this,'upcountry')">🌍 Upcountry</button>
+  </div>
+  <div class="gallery-grid" id="gallery-grid"></div>
+
+  <!-- TESTIMONIALS -->
+  <div class="testimonials-section reveal">
+    <div class="test-header">
+      <div class="sec-label">What Clients Say</div>
+      <h2 class="sec-title">Customer Testimonials</h2>
+      <p class="sec-sub">Real feedback from real Kenyan builders and homeowners</p>
+    </div>
+    <div class="test-grid" id="test-grid"></div>
+  </div>
+
+  <!-- WRITE REVIEW -->
+  <div class="review-section reveal">
+    <div class="review-grid">
+      <div class="review-info">
+        <h3>Leave Your Review</h3>
+        <p>Have you used our products or services? We'd love to hear from you! Your feedback helps other Kenyans make better building decisions.</p>
+        <ul class="review-benefits">
+          <li>Takes less than 2 minutes</li>
+          <li>Your review helps other customers</li>
+          <li>Get 5% discount on your next order</li>
+          <li>Be featured on our website</li>
+        </ul>
+      </div>
+      <div>
+        <div class="fg"><label>Your Rating</label>
+          <div class="star-rating" id="star-rating">
+            <span class="star-btn" onclick="setStars(1)">★</span>
+            <span class="star-btn" onclick="setStars(2)">★</span>
+            <span class="star-btn" onclick="setStars(3)">★</span>
+            <span class="star-btn" onclick="setStars(4)">★</span>
+            <span class="star-btn active" onclick="setStars(5)">★</span>
+          </div>
+        </div>
+        <div class="fg"><label>Your Name</label><input type="text" id="rv-name" placeholder="e.g. Peter Ochieng"></div>
+        <div class="fg"><label>Location</label><input type="text" id="rv-loc" placeholder="e.g. Nairobi, Kisumu..."></div>
+        <div class="fg"><label>Product Used</label>
+          <select id="rv-prod">
+            <option>Box Profile Iron Sheets</option>
+            <option>Corrugated Iron Sheets</option>
+            <option>Coloured Mabati</option>
+            <option>Roofing Nails & Screws</option>
+            <option>Ridge Caps & Gutters</option>
+            <option>Multiple Products</option>
+          </select>
+        </div>
+        <div class="fg"><label>Your Review</label><textarea id="rv-text" placeholder="Tell us about your experience with EMMANUELS COMPANY LIMITED..."></textarea></div>
+        <button class="btn-review" onclick="submitReview()">⭐ Submit Review</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section reveal">
+    <h2>Ready to Start Your Project?</h2>
+    <p>Get premium roofing materials delivered to your site. Call or WhatsApp us today for the best prices in Kenya.</p>
+    <div class="cta-btns">
+      <a href="index.html#products" class="btn-teal">🛒 Shop Products</a>
+      <a href="https://wa.me/254710545977?text=Hello%20I%20want%20to%20order%20roofing%20materials" target="_blank" class="btn-ghost">💬 WhatsApp: 0710 545 977</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lb-content" onclick="event.stopPropagation()">
+    <div class="lb-emoji" id="lb-emoji"></div>
+    <div class="lb-title" id="lb-title"></div>
+    <div class="lb-desc" id="lb-desc"></div>
+    <button class="lb-close" onclick="closeLightbox()">✕ Close</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script>
+const projects=[
+  {emoji:'🏠',title:'3-Bedroom Home – Karen',location:'📍 Karen, Nairobi',tag:'residential',color:'linear-gradient(135deg,#0f2044,#1a3560)',products:['Box Profile G28','Ridge Caps','Roofing Nails'],desc:'Complete roofing for a modern 3-bedroom bungalow. Used Box Profile Gauge 28 sheets with matching coloured ridge caps. Delivered and completed in 2 days.'},
+  {emoji:'🏢',title:'Commercial Warehouse',location:'📍 Industrial Area, Nairobi',tag:'commercial',color:'linear-gradient(135deg,#134e4a,#0d9488)',products:['Gauge 26 Sheets','Z-Purlin','SHS Frames'],desc:'Large warehouse roofing covering 800m². Used heavy gauge 26 sheets with Z-purlin framing for maximum strength. Bulk pricing saved client KSh 45,000.'},
+  {emoji:'🌾',title:'Farm Store – Nakuru',location:'📍 Nakuru County',tag:'upcountry',color:'linear-gradient(135deg,#14532d,#16a34a)',products:['Corrugated G30','Wire Nails','Binding Wire'],desc:'Agricultural storage facility in Nakuru. Corrugated sheets with timber purlin. Transported upcountry via our logistics partner. Delivered within 48hrs.'},
+  {emoji:'🏫',title:'School Classroom Block',location:'📍 Kibra, Nairobi',tag:'residential',color:'linear-gradient(135deg,#1e3a5f,#2563eb)',products:['Box Profile G30','C-Purlin','Screws'],desc:'5-classroom block roofing for a community school. Box Profile sheets with steel C-purlin. Donated extra materials at discounted rate for the community.'},
+  {emoji:'🏭',title:'Factory Extension – Athi River',location:'📍 Athi River, Machakos',tag:'industrial',color:'linear-gradient(135deg,#4c1d95,#7c3aed)',products:['Gauge 26 Heavy','Roman Tiles','Angle Iron'],desc:'Factory production floor extension. 1,200m² coverage with super-heavy gauge 26 sheets. Structural steel supplied including angle iron and hollow sections.'},
+  {emoji:'🏡',title:'Village Home – Kisumu',location:'📍 Kisumu County',tag:'upcountry',color:'linear-gradient(135deg,#7c2d12,#ea580c)',products:['Coloured Mabati','Ridge Caps','Nails'],desc:'Beautiful coloured mabati (green) for a family home in Kisumu. Free colour consultation provided. Delivered via matatu to nearest town. Client very happy!'},
+  {emoji:'🏪',title:'Shopping Complex – Thika',location:'📍 Thika, Kiambu',tag:'commercial',color:'linear-gradient(135deg,#064e3b,#059669)',products:['Box Profile G28','Gutters','Downpipes'],desc:'12-unit shopping complex roofing including eaves gutters and downpipes. Full weatherproofing package with silicone sealant and flashing tape.'},
+  {emoji:'⛪',title:'Church Building – Mombasa',location:'📍 Mombasa County',tag:'upcountry',color:'linear-gradient(135deg,#1e3a5f,#0369a1)',products:['Roman Tile Sheets','Coloured Ridge','Purlin'],desc:'Beautiful church building using Roman Tile effect sheets — the congregation loved the premium look. Coastal climate required extra galvanization treatment.'},
+  {emoji:'🏗️',title:'Apartment Block – Embakasi',location:'📍 Embakasi, Nairobi',tag:'commercial',color:'linear-gradient(135deg,#0a1628,#1a3560)',products:['Box Profile G26','SHS Frames','Paint'],desc:'24-unit apartment block. Supplied all roofing sheets, structural steel and roof paint. Single-source procurement saved the developer significant time and cost.'},
+];
+
+const testimonials=[
+  {text:'I built my dream home using EMMANUELS COMPANY LIMITED mabati. The quality is superb and the price was much better than other shops. Delivery was same day — I was impressed!',name:'Peter Ochieng',info:'Homeowner · Nairobi',rating:5,color:'#1a3560'},
+  {text:'As a contractor in Nakuru, I have used many suppliers. EMMANUELS is the most reliable. Bulk pricing is unbeatable and they always have stock. I will not go anywhere else!',name:'Grace Wanjiku',info:'Building Contractor · Nakuru',rating:5,color:'#134e4a'},
+  {text:'I ordered roofing materials for my church project from upcountry. They delivered to Kisumu within 2 days. The ridge caps matched perfectly. Highly recommended!',name:'Rev. James Otieno',info:'Church Project · Kisumu',rating:5,color:'#4c1d95'},
+  {text:'The coloured mabati I bought is still looking brand new after 2 years. No rust, no fading. The price was fair and the team was very helpful in choosing the right gauge.',name:'Mary Akinyi',info:'Homeowner · Mombasa',rating:5,color:'#0a3a4a'},
+  {text:'Bought the self-drilling screws and C-purlin for my warehouse. Very strong products. The cordless drill I got too is still working perfectly. Great service!',name:'Samuel Kamau',info:'Business Owner · Industrial Area',rating:5,color:'#1e3a5f'},
+  {text:'Best hardware supplier in Nairobi! Emmanuel himself called me to confirm my order and even advised me on which gauge to use. That personal touch is rare. 5 stars!',name:'Diana Njoroge',info:'Architect · Westlands, Nairobi',rating:5,color:'#14532d'},
+];
+
+function renderGallery(filter='all'){
+  const grid=document.getElementById('gallery-grid');
+  const filtered=filter==='all'?projects:projects.filter(p=>p.tag===filter);
+  grid.innerHTML=filtered.map((p,i)=>`
+    <div class="g-card reveal" onclick="openLightbox(${projects.indexOf(p)})">
+      <div class="g-img" style="background:${p.color};">
+        <span style="font-size:70px;position:relative;z-index:1;">${p.emoji}</span>
+        <div class="g-overlay" style="background:linear-gradient(to top,rgba(0,0,0,0.8),transparent);">
+          <div style="color:#fff;font-size:12px;font-weight:700;">Click to view details →</div>
+        </div>
+      </div>
+      <div class="g-body">
+        <div class="g-tag">${p.tag.charAt(0).toUpperCase()+p.tag.slice(1)}</div>
+        <div class="g-title">${p.title}</div>
+        <div class="g-loc">${p.location}</div>
+        <div class="g-products">${p.products.map(pr=>`<span class="g-product-tag">${pr}</span>`).join('')}</div>
+      </div>
+    </div>
+  `).join('');
+  // re-observe
+  document.querySelectorAll('.g-card.reveal').forEach(el=>{
+    el.style.opacity='0';el.style.transform='translateY(24px)';
+    setTimeout(()=>obs.observe(el),50);
+  });
+}
+
+function filterGallery(btn,filter){
+  document.querySelectorAll('.gf-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGallery(filter);
+}
+
+function renderTestimonials(){
+  document.getElementById('test-grid').innerHTML=testimonials.map(t=>`
+    <div class="test-card">
+      <div class="stars">${'★'.repeat(t.rating)}</div>
+      <p class="test-text">"${t.text}"</p>
+      <div class="test-author">
+        <div class="test-avatar" style="background:${t.color};">${t.name.charAt(0)}</div>
+        <div><div class="test-name">${t.name}</div><div class="test-info">${t.info}</div></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openLightbox(i){
+  const p=projects[i];
+  document.getElementById('lb-emoji').textContent=p.emoji;
+  document.getElementById('lb-title').textContent=p.title;
+  document.getElementById('lb-desc').innerHTML=`<strong style="color:var(--teal)">${p.location}</strong><br><br>${p.desc}<br><br><strong>Materials used:</strong> ${p.products.join(', ')}`;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open');}
+
+let stars=5;
+function setStars(n){
+  stars=n;
+  document.querySelectorAll('.star-btn').forEach((s,i)=>s.classList.toggle('active',i<n));
+}
+
+function submitReview(){
+  const name=document.getElementById('rv-name').value;
+  const text=document.getElementById('rv-text').value;
+  if(!name||!text){showToast('⚠️ Please fill in your name and review!');return;}
+  const msg=`⭐ NEW REVIEW for EMMANUELS COMPANY LIMITED%0A%0ARating: ${'★'.repeat(stars)}%0AName: ${name}%0ALocation: ${document.getElementById('rv-loc').value||'N/A'}%0AProduct: ${document.getElementById('rv-prod').value}%0A%0AReview:%0A"${text}"%0A%0AThank you for your feedback!`;
+  window.open('https://wa.me/254710545977?text='+encodeURIComponent(decodeURIComponent(msg)),'_blank');
+  showToast('⭐ Review sent! Thank you '+name+'!');
+  ['rv-name','rv-loc','rv-text'].forEach(id=>document.getElementById(id).value='');
+  setStars(5);
+}
+
+function showToast(html){
+  const wrap=document.getElementById('toast-wrap');
+  const t=document.createElement('div');t.className='toast';t.innerHTML=html;
+  wrap.appendChild(t);setTimeout(()=>t.classList.add('show'),50);
+  setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),400);},3000);
+}
+
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+renderGallery();
+renderTestimonials();
+</script>
+</body>
+</html>
